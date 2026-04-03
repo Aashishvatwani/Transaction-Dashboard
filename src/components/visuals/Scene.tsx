@@ -11,69 +11,62 @@ export default function Scene() {
   const blob2Ref = useRef<HTMLDivElement>(null);
   const blob3Ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
     if (!mounted || isMobile) return;
-
-    // GSAP infinite complex looping for blobs
-    const createAnimation = (el: HTMLDivElement | null, dur: number, xOff: number, yOff: number) => {
-      if (!el) return;
-      gsap.to(el, {
-        x: `+=${xOff}`,
-        y: `+=${yOff}`,
-        rotation: "+=360",
-        duration: dur,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut"
-      });
-    };
-
-    createAnimation(blob1Ref.current, 25, 200, 150);
-    createAnimation(blob2Ref.current, 30, -250, 200);
-    createAnimation(blob3Ref.current, 35, 150, -250);
-
+    const opts = { repeat: -1, yoyo: true, ease: "sine.inOut" };
+    gsap.to(blob1Ref.current, { x: 150, y: 100, duration: 20, ...opts });
+    gsap.to(blob2Ref.current, { x: -180, y: 160, duration: 25, ...opts });
+    gsap.to(blob3Ref.current, { x: 120, y: -180, duration: 30, ...opts });
     return () => {
-      if (blob1Ref.current) gsap.killTweensOf(blob1Ref.current);
-      if (blob2Ref.current) gsap.killTweensOf(blob2Ref.current);
-      if (blob3Ref.current) gsap.killTweensOf(blob3Ref.current);
+      [blob1Ref, blob2Ref, blob3Ref].forEach(r => r.current && gsap.killTweensOf(r.current));
     };
   }, [mounted, isMobile]);
 
-  if (!mounted) {
-    // Avoid hydration mismatch by rendering a safe default
-    return <div className="fixed inset-0 -z-10 bg-[#050505]" />;
-  }
-
-  if (isMobile) {
-    return (
-      <div 
-        className="fixed inset-0 -z-10 pointer-events-none"
-        style={{ background: "radial-gradient(at top left, #0a0a0a, #050505)" }}
-      />
-    );
-  }
+  if (!mounted) return <div className="fixed inset-0 -z-10 bg-[#02020a]" />;
 
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-[#050505]">
-      {/* Blurred blobs container */}
-      <div className="absolute inset-0 filter blur-[100px] opacity-40">
-        <div 
-          ref={blob1Ref}
-          className="absolute top-1/4 left-1/4 w-[400px] h-[400px] rounded-full bg-[#00e5ff] mix-blend-screen"
-        />
-        <div 
-          ref={blob2Ref}
-          className="absolute top-1/2 right-1/4 w-[500px] h-[500px] rounded-full bg-[#8b00ff] mix-blend-screen"
-        />
-        <div 
-          ref={blob3Ref}
-          className="absolute bottom-1/4 left-1/2 w-[600px] h-[600px] rounded-full bg-[#475569] mix-blend-screen"
-        />
-      </div>
+    <div
+      className="fixed inset-0 -z-10 overflow-hidden pointer-events-none"
+      style={{
+        // Static background image — extremely subtle, text remains fully readable
+        backgroundImage: "url('/bg.png')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
+        // Dark overlay on top of the image to ensure readability
+        backgroundColor: "#02020a",
+      }}
+    >
+      {/* Dark overlay — lets the glow blobs show through while keeping text readable */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: "linear-gradient(135deg, rgba(2,2,10,0.80) 0%, rgba(3,3,16,0.72) 50%, rgba(2,2,10,0.82) 100%)",
+        }}
+      />
+
+      {/* Animated blobs — only on desktop */}
+      {!isMobile && (
+        <div className="absolute inset-0" style={{ filter: "blur(100px)", opacity: 0.35 }}>
+          <div ref={blob1Ref}
+            className="absolute top-[-5%] left-[10%] w-[500px] h-[500px] rounded-full"
+            style={{ background: "radial-gradient(circle, #4f46e5 0%, transparent 70%)" }} />
+          <div ref={blob2Ref}
+            className="absolute top-[40%] right-[5%] w-[420px] h-[420px] rounded-full"
+            style={{ background: "radial-gradient(circle, #6d28d9 0%, transparent 70%)" }} />
+          <div ref={blob3Ref}
+            className="absolute bottom-[0%] left-[35%] w-[600px] h-[600px] rounded-full"
+            style={{ background: "radial-gradient(circle, #1e3a8a 0%, transparent 70%)" }} />
+        </div>
+      )}
+
+      {/* Grid overlay */}
+      <div
+        className="absolute inset-0 grid-bg"
+        style={{ opacity: 0.6 }}
+      />
     </div>
   );
 }
