@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Obsidian Ledger 
 
-## Getting Started
+A High-Fidelity, RBAC-enabled Financial Intelligence Suite designed for the $100M Enterprise edge.
 
-First, run the development server:
+## Architecture
 
+The project emphasizes performance and security by isolating heavy visual processes and strictly validating inbound ledger transactions. It maps data through morphological visual tools mimicking a "Selection Winning" internal tooling experience.
+
+- **Framework**: `Next.js 15` Application Router for Server-Side structural advantages.
+- **State Engine**: Abstracted via `Zustand` and `localStorage` to securely bind RBAC rules mapped to `"Viewer"` and `"Admin"`. All mutations pass directly through an integrated Zod Validation Schema layer.
+- **Micro-UX & Motions**: Controlled by `Framer Motion` layout engines and `React Lenis` smooth scrolling. Fallbacks strictly unmount computationally heavy layouts instantly if `useIsMobile()` predicts a `<768px` device.
+- **Analytic Abstractions**: Logic separated into strict mathematical utility structures fully covered by a Vitest harness. 
+
+## Features
+- **Zod Defense**: Strict schema validations on mock data injections preventing ledger malformation.
+- **Audit Logging**: Any layout mutation (Ghost transactions, row deletions, role morphine) is permanently mapped to the state slice `useDashboard.auditLogs`.
+- **Command Palette**: Rapid data filtration and admin operations via mac-like `Cmd/Ctrl+K` KBAR.
+- **Predictive Horizons**: Visualized morphological Recharts components (`Perspective Switcher`) mapping past spending and projecting linear future fog arrays.
+
+## Challenges Overcome
+1. **Performance Jank**: Ensured `useIsMobile` enforces raw CSS outputs rather than scaling heavy Javascript logic to prevent typical Junior performance flaws.
+2. **Component Morphing**: Integrated complicated Recharts syntax safely inside `AnimatePresence` arrays with `Framer Motion`, resolving strict mounting phase bugs for seamless user views.
+3. **Data Pollution vs Analytics Mocking**: Built `lib/analytics.ts` isolating logic away from component rendering, preventing UI side-effects from failing Unit tests when `Ghost Transactions` simulate data streams.
+
+## Workflow Execution
+
+Ensure all `tailwindcss`, `recharts` and `vitest` dependencies are pulled contextually via:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install 
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Verify tests run identically matching structural integrity:
+```bash
+npm run test
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Boot the server natively to experience the hyper-minimalist interface:
+```bash
+npm run dev
+```
